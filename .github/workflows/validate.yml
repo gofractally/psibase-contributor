@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: shellcheck
+        run: shellcheck .devcontainer/custom-env.sh .devcontainer/init-agent-config.sh .github/version.sh .github/require-version-bump.sh .github/tag-release.sh
+      - name: Build dev container
+        run: npx --yes @devcontainers/cli@0.92.0 build --workspace-folder .
+
+  version-bump:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Require version bump and changelog
+        run: bash .github/require-version-bump.sh "${{ github.event.pull_request.base.sha }}"
