@@ -1,3 +1,18 @@
+# 0.20
+
+- [Mega toolchain update](https://github.com/gofractally/image-builders/pull/95)
+  - clang-format 18 -> 21
+  - clangd 18 -> 21
+  - adds g++-13
+  - clang-18 -> clang-21
+  - libclang-18-dev -> libclang-21-dev
+  - lld-18 -> lld-21
+  - llvm-18 -> llvm-21
+  - wasi-sdk 24 -> 29
+  - apt binaryen -> binaryen 133 (pinned)
+  - rust 1.90.0 -> 1.100.0
+  - Use ninja cmake generator by default
+
 # 0.19
 
 - [Bump Node to v24.22.1 (Node2Shell, CVE-2026-111497)](https://github.com/gofractally/image-builders/pull/91)
@@ -10,6 +25,7 @@
 - [Remove mkcert service and sslip.io certs](https://github.com/gofractally/psibase-contributor/pull/52)
 
 # 0.17
+
 - [Add GH CLI](https://github.com/gofractally/image-builders/pull/80)
 - [Add cursor agent CLI](https://github.com/gofractally/image-builders/pull/81)
 - [Environment variable cleanup](https://github.com/gofractally/psibase-contributor/pull/50)
@@ -17,9 +33,11 @@
   - Adds `GH_TOKEN` for use with GH CLI
 
 # 0.16
+
 - [Support an external agent-config repo](https://github.com/gofractally/psibase-contributor/pull/49)
 
 # 0.15
+
 - [Add clangd-18](https://github.com/gofractally/image-builders/pull/73)
 - [Update cargo-generate to latest: 0.23.5](https://github.com/gofractally/image-builders/pull/75)
 - [Adds direnv for dynamic PATH variable configuration](https://github.com/gofractally/image-builders/pull/74)
@@ -49,40 +67,40 @@
 
 # 0.9
 
-* [Switch rust-tools to 1.86.0 to support async-graphql@7.0.17](https://github.com/gofractally/image-builders/pull/69)
-* [Remove deprecated twxs.cmake extension](https://github.com/gofractally/psibase-contributor/pull/37)
+- [Switch rust-tools to 1.86.0 to support async-graphql@7.0.17](https://github.com/gofractally/image-builders/pull/69)
+- [Remove deprecated twxs.cmake extension](https://github.com/gofractally/psibase-contributor/pull/37)
 
 # 0.8
 
-* [added ZipFS extension to restore VS Code DX](https://github.com/gofractally/psibase-contributor/pull/36/commits/0004449ceef6a560eb5cd24969ae1647d0ebf7e5)
+- [added ZipFS extension to restore VS Code DX](https://github.com/gofractally/psibase-contributor/pull/36/commits/0004449ceef6a560eb5cd24969ae1647d0ebf7e5)
 
 # 0.7
 
-* [Upgrade yarn to v4 and downgrade cargo-component to 0.15.0](https://github.com/gofractally/image-builders/pull/65)
-* [Pin rust at v1.85](https://github.com/gofractally/image-builders/pull/66)
+- [Upgrade yarn to v4 and downgrade cargo-component to 0.15.0](https://github.com/gofractally/image-builders/pull/65)
+- [Pin rust at v1.85](https://github.com/gofractally/image-builders/pull/66)
 
 # 0.6
 
-* [Downgrading yarn back to v1.22.22 (classic)](https://github.com/gofractally/image-builders/pull/64)
-* [Set HOST_IP environment variable correctly on Mac](https://github.com/gofractally/image-builders/pull/59)
+- [Downgrading yarn back to v1.22.22 (classic)](https://github.com/gofractally/image-builders/pull/64)
+- [Set HOST_IP environment variable correctly on Mac](https://github.com/gofractally/image-builders/pull/59)
 
 # 0.5
 
-* [Upgrading yarn to Berry (4.9.1)](https://github.com/gofractally/image-builders/pull/60)
-* [Lock cargo-component to v0.20.0 to avoid adapter issues on Apple Silicon](https://github.com/gofractally/image-builders/pull/60)
-* [Fix default config dir](https://github.com/gofractally/image-builders/pull/58)
-* [Add cargo-generate](https://github.com/gofractally/image-builders/commit/54c67673de1b230a5087ad6cfd3eefcfe5160377)
+- [Upgrading yarn to Berry (4.9.1)](https://github.com/gofractally/image-builders/pull/60)
+- [Lock cargo-component to v0.20.0 to avoid adapter issues on Apple Silicon](https://github.com/gofractally/image-builders/pull/60)
+- [Fix default config dir](https://github.com/gofractally/image-builders/pull/58)
+- [Add cargo-generate](https://github.com/gofractally/image-builders/commit/54c67673de1b230a5087ad6cfd3eefcfe5160377)
 
 # 0.4
 
-* [Remove old dashboard from images](https://github.com/gofractally/image-builders/pull/53)
-* [Update cargo-component to v0.21.1](https://github.com/gofractally/image-builders/pull/55)
-* [Update boost to v1.87.0](https://github.com/gofractally/image-builders/pull/54)
-* [Set cargo-component cache dir](https://github.com/gofractally/image-builders/pull/56)
+- [Remove old dashboard from images](https://github.com/gofractally/image-builders/pull/53)
+- [Update cargo-component to v0.21.1](https://github.com/gofractally/image-builders/pull/55)
+- [Update boost to v1.87.0](https://github.com/gofractally/image-builders/pull/54)
+- [Set cargo-component cache dir](https://github.com/gofractally/image-builders/pull/56)
 
 # 0.3
 
-* Added cargo-generate v0.22.0
-* Adds support for mdbook-tabs
-* removes wasm32-wasi target
-* Updates boost in Ubuntu 22.04 from 1.81->1.83
+- Added cargo-generate v0.22.0
+- Adds support for mdbook-tabs
+- removes wasm32-wasi target
+- Updates boost in Ubuntu 22.04 from 1.81->1.83
