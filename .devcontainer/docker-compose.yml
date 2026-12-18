@@ -1,6 +1,6 @@
 services:
   psibase:
-    image: ghcr.io/gofractally/psibase-contributor:5a02f897f281568a88424797965459e33495c9e2
+    image: ghcr.io/gofractally/psibase-contributor:9ac6b098f056ab52e573a288c73fa0a1f7d1e74f
     init: true
     ports:
       - "8070-8090:8070-8090"
@@ -12,7 +12,7 @@ services:
       - AGENT_CONFIG_REPO_URL=
       - GH_TOKEN=
       # Manually update this whenever changes are made
-      - PSIBASE_CONTRIBUTOR_VERSION=0.20
+      - PSIBASE_CONTRIBUTOR_VERSION=0.21
     volumes:
       - type: volume
         source: psibase-contributor
