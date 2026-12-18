@@ -1,3 +1,8 @@
+# 0.21
+
+- [Build every builder with g++ 15](https://github.com/gofractally/image-builders/pull/96)
+  - g++-13 -> g++-15
+
 # 0.20
 
 - [Mega toolchain update](https://github.com/gofractally/image-builders/pull/95)
