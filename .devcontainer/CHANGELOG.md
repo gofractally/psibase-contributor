@@ -1,3 +1,7 @@
+# 0.22
+
+- [Restore mkcert service with psibase.localhost certs and set PSIBASE_CA](https://github.com/gofractally/psibase-contributor/pull/56)
+
 # 0.21
 
 - [Build every builder with g++ 15](https://github.com/gofractally/image-builders/pull/96)
