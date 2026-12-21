@@ -57,6 +57,17 @@ Within the container, you should have some items in the toolbar to help you buil
 
 The first time you use psibase contributor (or after any time your docker volume gets deleted), you will have to configure 
 
+## Secrets
+
+Secrets are provided to the container through `.devcontainer/.env`, which is gitignored. Don't add them to `docker-compose.yml`. For example:
+
+```
+GH_TOKEN=<github token for the gh CLI>
+CURSOR_API_KEY=<cursor api key>
+```
+
+On macOS, `.devcontainer/custom-env.sh` also writes `MAC_GW_IP` to this file on each launch. It only replaces that one line, so your other variables are preserved.
+
 ## Optional agent config repo
 
 If you want to reuse agent configurations from another repository:

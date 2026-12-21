@@ -10,7 +10,6 @@ services:
         required: false
     environment:
       - AGENT_CONFIG_REPO_URL=
-      - GH_TOKEN=
       # Manually update this whenever changes are made
       - PSIBASE_CONTRIBUTOR_VERSION=0.22
       - PSIBASE_CA=/root/certs/rootCA.pem

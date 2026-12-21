@@ -1,6 +1,8 @@
 # 0.22
 
 - [Restore mkcert service with psibase.localhost certs and set PSIBASE_CA](https://github.com/gofractally/psibase-contributor/pull/56)
+- [Read secrets from `.devcontainer/.env`, and stop overwriting it on macOS](https://github.com/gofractally/psibase-contributor/pull/56)
+  - Removes `GH_TOKEN` from `docker-compose.yml`; set it in `.env` instead
 
 # 0.21
 
