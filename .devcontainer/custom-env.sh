@@ -4,7 +4,10 @@ ENV_FILE=".devcontainer/.env"
 
 case "$(uname -s)" in
     Darwin)
-        printf "MAC_GW_IP=192.168.65.1\n" > "$ENV_FILE"
+        touch "$ENV_FILE"
+        grep -v '^MAC_GW_IP=' "$ENV_FILE" > "$ENV_FILE.tmp" || true
+        printf "MAC_GW_IP=192.168.65.1\n" >> "$ENV_FILE.tmp"
+        mv "$ENV_FILE.tmp" "$ENV_FILE"
         ;;
     *)
         echo "Custom gateway IP env variable only needed on docker for mac"

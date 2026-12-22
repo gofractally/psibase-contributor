@@ -29,6 +29,24 @@ The environment in the container set up for you by this tool has many helpful fe
 5. Open a terminal in VSCode, and run `git pull` and `git submodule update --init --recursive` to ensure psibase is up-to-date.
 6. Run a full build by clicking the corresponding button in the status bar at the bottom of the window in VSCode <br/> ![Build](/img/full-build.png)
 
+## Note on HTTPS
+
+The `mkcert` service generates a TLS certificate for `psibase.localhost` and `*.psibase.localhost` the first time the container is built. The certificate, key, and root CA are written to `local-certs/` in this repo, which is mounted at `/root/certs` in the container.
+
+To run psinode over https, specify the TLS-related options, e.g.:
+
+```
+listen = https://0.0.0.0:8080
+tls-cert = /root/certs/psibase.localhost+1.pem
+tls-key = /root/certs/psibase.localhost+1-key.pem
+```
+
+Then access the node at `https://psibase.localhost:8080` and its apps at `https://*.psibase.localhost:8080`.
+
+`PSIBASE_CA` is set to `/root/certs/rootCA.pem` in the container, so the `psibase` CLI trusts the node's certificate without extra flags.
+
+Make sure to install the root cert located in this repo at `local-certs/rootCA.pem` (`local-certs/rootCA.pem.crt` for Windows users) as a *Trusted Root Certificate Authority* to ensure your browser doesn't complain about invalid certs when accessing psinode over https.
+
 ## Development workflow
 
 In general, your workflow will be to open this psibase contributor repo, relaunch it inside a container, do all develoment activities, commit/push from within the VSCode-integrated bash terminal, close VSCode when finished (this closes the container. All work is saved unless you delete the corresponding docker volume).
@@ -38,6 +56,17 @@ In general, your workflow will be to open this psibase contributor repo, relaunc
 Within the container, you should have some items in the toolbar to help you build and launch the chain. These toolbar buttons are defined in `.vscode/tasks.json` and they reference bash scripts found in `.vscode/scripts/`. 
 
 The first time you use psibase contributor (or after any time your docker volume gets deleted), you will have to configure 
+
+## Secrets
+
+Secrets are provided to the container through `.devcontainer/.env`, which is gitignored. Don't add them to `docker-compose.yml`. For example:
+
+```
+GH_TOKEN=<github token for the gh CLI>
+CURSOR_API_KEY=<cursor api key>
+```
+
+On macOS, `.devcontainer/custom-env.sh` also writes `MAC_GW_IP` to this file on each launch. It only replaces that one line, so your other variables are preserved.
 
 ## Optional agent config repo
 
