@@ -1,6 +1,6 @@
 services:
   psibase:
-    image: ghcr.io/gofractally/psibase-contributor:9ac6b098f056ab52e573a288c73fa0a1f7d1e74f
+    image: ghcr.io/gofractally/psibase-contributor:472d73512678e3671627be579d2e9d1d58e4566b
     init: true
     ports:
       - "8070-8090:8070-8090"
@@ -11,7 +11,7 @@ services:
     environment:
       - AGENT_CONFIG_REPO_URL=
       # Manually update this whenever changes are made
-      - PSIBASE_CONTRIBUTOR_VERSION=0.22
+      - PSIBASE_CONTRIBUTOR_VERSION=0.23
       - PSIBASE_CA=/root/certs/rootCA.pem
     volumes:
       - type: volume

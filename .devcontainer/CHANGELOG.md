@@ -1,3 +1,8 @@
+# 0.23
+
+- [Install cargo-hakari 0.9.39 in Ubuntu builder images](https://github.com/gofractally/image-builders/pull/97)
+  - adds cargo-hakari 0.9.39
+
 # 0.22
 
 - [Restore mkcert service with psibase.localhost certs and set PSIBASE_CA](https://github.com/gofractally/psibase-contributor/pull/56)
