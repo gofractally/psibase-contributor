@@ -14,6 +14,8 @@
 - [Remove psibase clone from contributor image](https://github.com/gofractally/image-builders/pull/98)
   - adds brotli, lsof, rsync
   - moves the compiler caches to `/caches`
+- [Install Chrome in contributor image](https://github.com/gofractally/image-builders/pull/99)
+  - adds google-chrome-stable, and sets `CHROME` to a wrapper that lets it run as root
 
 # 0.23
 

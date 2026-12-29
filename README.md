@@ -135,7 +135,7 @@ mkdir -p repos
 docker run --rm \
   -v "$(basename "$PWD")_devcontainer_psibase-contributor:/old:ro" \
   -v "$PWD/repos:/repos" \
-  ghcr.io/gofractally/psibase-contributor:b67233f9a2037452b1d9e3bbebdd6c3c2530f837 \
+  ghcr.io/gofractally/psibase-contributor:2a9a7397b3617728032553fe35867218932c74de \
   rsync -a --exclude=/build --exclude=/.caches --exclude=target /old/ /repos/psibase/
 ./setup.sh   # clones psinet
 ```

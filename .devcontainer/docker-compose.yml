@@ -1,6 +1,6 @@
 services:
   psibase:
-    image: ghcr.io/gofractally/psibase-contributor:b67233f9a2037452b1d9e3bbebdd6c3c2530f837
+    image: ghcr.io/gofractally/psibase-contributor:2a9a7397b3617728032553fe35867218932c74de
     init: true
     ports:
       - "8070-8090:8070-8090"
