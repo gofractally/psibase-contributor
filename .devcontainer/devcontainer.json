@@ -18,6 +18,8 @@
         "vscode": {
             // Only what is needed in every repo. Each repo recommends its own in .vscode/extensions.json
             "extensions": [
+                // task buttons in the status bar
+                "actboy168.tasks",
                 // cpp
                 "llvm-vs-code-extensions.vscode-clangd",
                 // rust
