@@ -7,6 +7,7 @@
   - Adds `docker-compose.local.yml` for personal mounts and settings
   - Moves the repo-specific VSCode extensions to each repo's `.vscode/extensions.json`
   - `PSIBASE_CA` is now a directory
+  - Raises the ccache size limit from 5 GB to 20 GB
 - [Remove psibase clone from contributor image](https://github.com/gofractally/image-builders/pull/98)
   - adds brotli, lsof, rsync
   - moves the compiler caches to `/caches`
