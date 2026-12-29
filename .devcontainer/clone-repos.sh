@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Clones psibase and psinet into a directory, unless they are already there, and sets up psinet's submodules
+# Clones psibase and psinet into a directory, unless they are already there
 #
 # Usage: clone-repos.sh <directory>
 
@@ -23,5 +23,3 @@ for repo in psibase psinet; do
     # The clones are used from Linux, so don't let git on Windows convert line endings
     git clone -c core.autocrlf=false "$base_url/$repo.git" "$parent/$repo"
 done
-
-bash "$(dirname "${BASH_SOURCE[0]}")/setup-psinet.sh" "$parent/psinet"

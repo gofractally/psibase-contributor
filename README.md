@@ -31,7 +31,7 @@ The environment in the container set up for you by this tool has many helpful fe
    ./setup.sh
    ```
 
-   psinet and some of its submodules are private repos, so your git needs access to them.
+   psinet is a private repo, so your git needs access to it.
 
    On a Mac, `setup.sh` configures a docker volume for each repo instead, and the repos are cloned when the container is created. See [Mac](#mac).
 
@@ -119,10 +119,6 @@ The container runs as root, so on Linux the files it creates in `repos/` are own
 On a Mac, builds are slow in directories that are mounted from the host. So `setup.sh` keeps each repo in a named docker volume instead, mounted at the same path in the container. As in earlier versions, you can't browse the repos from macOS. The volumes are configured in `.devcontainer/docker-compose.local.yml`.
 
 If you use git worktrees, create them in a volume too, not in a directory that is mounted from your Mac.
-
-## psinet worktrees
-
-`setup-psinet.sh` installs a git hook in your psinet clone, which fetches the submodules of every worktree you create with `git worktree add`. Each worktree has its own copy of the submodules, about 740 MB.
 
 ## Upgrading from v0.23 or earlier
 

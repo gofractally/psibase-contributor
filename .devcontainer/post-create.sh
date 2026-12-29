@@ -10,7 +10,7 @@ bash .devcontainer/init-agent-config.sh
 
 # On a Mac, the repos are in docker volumes, which start out empty. Elsewhere, setup.sh has already cloned them.
 if ! bash .devcontainer/clone-repos.sh /root; then
-    echo "ERROR: Could not clone the repos or psinet's submodules. Check your access to GitHub, reload the window, then run .devcontainer/post-create.sh again." >&2
+    echo "ERROR: Could not clone the repos. Check your access to GitHub, reload the window, then run .devcontainer/post-create.sh again." >&2
     exit 1
 fi
 
