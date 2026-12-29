@@ -65,8 +65,6 @@ In general, your workflow will be to open this psibase contributor repo, relaunc
 
 Within the container, you should have some items in the toolbar to help you build and launch the chain. These toolbar buttons are defined in `.vscode/tasks.json` and they reference bash scripts found in `.editor-shared/scripts/`. 
 
-The first time you use psibase contributor (or after any time your docker volume gets deleted), you will have to configure 
-
 ## Secrets
 
 Secrets are provided to the container through `.devcontainer/.env`, which is gitignored. Don't add them to `docker-compose.yml`. For example:
@@ -91,6 +89,8 @@ services:
 
 Rebuild the container after changing it. To add these repos to your VSCode workspace, copy `psibase.code-workspace` to `psibase.local.code-workspace`, which is also gitignored, and add them to `folders`. Cursor keeps a separate chat history for each workspace file, so choose one and keep using it.
 
+This file can't add [dev container features](https://containers.dev/features), and there is no gitignored alternative. To use one, add it to `devcontainer.json` and leave that change uncommitted.
+
 ## Optional agent config repo
 
 If you want to reuse agent configurations from another repository:
@@ -103,6 +103,8 @@ If you want to reuse agent configurations from another repository:
 # Development data location
 
 Source code and build files are stored in `repos/` on your development PC, which is mounted in the container at `/workspaces/psibase-contributor/repos`. The compiler caches are stored in a named docker volume, mounted at `/caches`.
+
+VSCode's file explorer hides `repos/` when you open this directory on its own, because `psibase.code-workspace` shows each clone as its own folder. The setting is `files.exclude` in `.vscode/settings.json`.
 
 The container runs as root, so on Linux the files it creates in `repos/` are owned by root on your development PC.
 
