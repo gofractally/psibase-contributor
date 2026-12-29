@@ -19,6 +19,7 @@ The environment in the container set up for you by this tool has many helpful fe
 1. VSCode installed on your development PC
 2. git installed & configured on your development PC
 3. Microsoft's [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) VSCode extension has been installed
+4. On Windows, clone this repo inside WSL2 (e.g. in `~`), not on your Windows drive. Builds in the container are very slow on files from a Windows drive.
 
 # How to use
 
@@ -31,6 +32,8 @@ The environment in the container set up for you by this tool has many helpful fe
    ```
 
    To work on psinet too, run `./setup.sh psibase psinet` instead. This requires access to the psinet repo. Without it, VSCode shows the `psinet` folder of the workspace as missing, which you can ignore.
+
+   On a Mac, `setup.sh` configures a docker volume for each repo instead, and the repos are cloned when the container is created. See [Mac](#mac).
 
 2. Open this repo in VSCode
 3. Execute the VSCode command to relaunch this repository inside a Docker container <br/> ![Reopen in Container](/img/build-command.png)
@@ -59,7 +62,7 @@ Make sure to install the root cert located in this repo at `local-certs/rootCA.p
 
 ## Development workflow
 
-In general, your workflow will be to open this psibase contributor repo, relaunch it inside a container, do all develoment activities, commit/push from within the VSCode-integrated bash terminal, close VSCode when finished (this closes the container. All work is saved in `repos/` on your development PC).
+In general, your workflow will be to open this psibase contributor repo, relaunch it inside a container, do all develoment activities, commit/push from within the VSCode-integrated bash terminal, close VSCode when finished (this closes the container. All work is saved in `repos/` on your development PC, or in docker volumes on a Mac).
 
 ## Building & Launching a Local Network
 
@@ -108,7 +111,25 @@ VSCode's file explorer hides `repos/` when you open this directory on its own, b
 
 The container runs as root, so on Linux the files it creates in `repos/` are owned by root on your development PC.
 
+## Mac
+
+On a Mac, builds are slow in directories that are mounted from the host. So `setup.sh` keeps each repo in a named docker volume, mounted at the same place in the container. As in earlier versions, you can't browse the repos from macOS. The volumes are configured in `.devcontainer/docker-compose.local.yml`.
+
+To add psinet later, run `./setup.sh psinet` and follow its instructions.
+
+If you use git worktrees, create them in a volume too, not in a directory that is mounted from your Mac.
+
 ## Upgrading from v0.23 or earlier
+
+### Mac
+
+Your existing volume is reused, including its branches, stashes and uncommitted changes. Rebuild the container, then delete the old build output, which only works at the previous location of the clone:
+
+```bash
+rm -rf /workspaces/psibase-contributor/repos/psibase/{build,.caches}
+```
+
+### Linux and Windows
 
 Earlier versions stored the psibase clone in a named docker volume. Upgrading does not delete that volume, but no longer mounts it. To keep its branches, stashes and uncommitted changes, copy it to `repos/psibase` instead of running `setup.sh`. From this directory on your development PC, with the container stopped:
 
