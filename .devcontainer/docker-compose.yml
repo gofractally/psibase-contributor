@@ -13,8 +13,9 @@ services:
       # Manually update this whenever changes are made
       - PSIBASE_CONTRIBUTOR_VERSION=0.24
       - PSIBASE_CA=/root/certs
-      # The default, 5 GB, is too small to keep the builds of several branches
+      # The defaults, 5 GB and 10 GB, are too small to keep the builds of several branches
       - CCACHE_MAXSIZE=20G
+      - SCCACHE_CACHE_SIZE=20G
     volumes:
       - type: bind
         source: ..
