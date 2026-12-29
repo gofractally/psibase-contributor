@@ -9,6 +9,8 @@
     "workspaceFolder": "/workspaces/psibase-contributor",
     "initializeCommand": "bash .devcontainer/initialize.sh",
     "postCreateCommand": "bash .devcontainer/post-create.sh",
+    // Don't connect the window until setup is done. Otherwise, opening the workspace interrupts it
+    "waitFor": "postCreateCommand",
     // psinet nodes, which only listen on the container's loopback interface
     "forwardPorts": [
         8793,
