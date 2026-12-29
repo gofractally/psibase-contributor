@@ -31,7 +31,7 @@ The environment in the container set up for you by this tool has many helpful fe
    ./setup.sh
    ```
 
-   psinet is a private repo, so your git needs access to it.
+   psinet and some of its submodules are private repos, so your git needs access to them.
 
    On a Mac, `setup.sh` configures a docker volume for each repo instead, and the repos are cloned when the container is created. See [Mac](#mac).
 
