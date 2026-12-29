@@ -5,6 +5,8 @@
   - Adds `setup.sh`, which clones psibase and psinet into `repos/`. They are mounted at `/root/psibase` and `/root/psinet`. The container is not created without them
   - On a Mac, keeps the repos in docker volumes, because bind mounts are slow there. The existing psibase volume is reused
   - Adds `psibase.code-workspace`, which opens psibase and psinet together
+  - Fetches psinet's submodules, also in every new psinet worktree
+  - VSCode only connects to a new container once its setup is finished
   - Adds `docker-compose.local.yml` for personal mounts and settings
   - Moves the repo-specific VSCode extensions to each repo's `.vscode/extensions.json`
   - Pins the rust-analyzer extension to a version that matches the image

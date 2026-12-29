@@ -31,12 +31,15 @@ The environment in the container set up for you by this tool has many helpful fe
    ./setup.sh
    ```
 
-   psinet is a private repo, so your git needs access to it.
+   psinet and some of its submodules are private repos, so your git needs access to them.
 
    On a Mac, `setup.sh` configures a docker volume for each repo instead, and the repos are cloned when the container is created. See [Mac](#mac).
 
 2. Open this repo in VSCode
 3. Execute the VSCode command to relaunch this repository inside a Docker container <br/> ![Reopen in Container](/img/build-command.png)
+
+   VSCode connects once the container's setup is finished. On a Mac, that takes longer the first time, because the repos are cloned then.
+
 4. Open the `psibase.code-workspace` file and click "Open Workspace". This opens psibase and psinet together. On later launches, you can open the workspace directly from VSCode's list of recent workspaces.
 5. Install the extensions that VSCode recommends for the workspace. Each repo lists its own in `.vscode/extensions.json`.
 6. When VSCode asks whether to use the workspace's TypeScript version, click "Allow". Otherwise, TypeScript linting will not work. VSCode should remember this setting on subsequent launches. If you missed the prompt, execute the "TypeScript: Select TypeScript Version..." command and select "Use Workspace Version".
@@ -116,6 +119,10 @@ The container runs as root, so on Linux the files it creates in `repos/` are own
 On a Mac, builds are slow in directories that are mounted from the host. So `setup.sh` keeps each repo in a named docker volume instead, mounted at the same path in the container. As in earlier versions, you can't browse the repos from macOS. The volumes are configured in `.devcontainer/docker-compose.local.yml`.
 
 If you use git worktrees, create them in a volume too, not in a directory that is mounted from your Mac.
+
+## psinet worktrees
+
+`setup-psinet.sh` installs a git hook in your psinet clone, which fetches the submodules of every worktree you create with `git worktree add`. Each worktree has its own copy of the submodules, about 740 MB.
 
 ## Upgrading from v0.23 or earlier
 
