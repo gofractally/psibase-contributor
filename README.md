@@ -34,7 +34,7 @@ The environment in the container set up for you by this tool has many helpful fe
 
 2. Open this repo in VSCode
 3. Execute the VSCode command to relaunch this repository inside a Docker container <br/> ![Reopen in Container](/img/build-command.png)
-4. Open the `psibase.code-workspace` file and click "Open Workspace". This opens psibase, psinet and this repo together. On later launches, you can open the workspace directly from VSCode's list of recent workspaces.
+4. Open the `psibase.code-workspace` file and click "Open Workspace". This opens psibase and psinet together. On later launches, you can open the workspace directly from VSCode's list of recent workspaces.
 5. Install the extensions that VSCode recommends for the workspace. Each repo lists its own in `.vscode/extensions.json`.
 6. When VSCode asks whether to use the workspace's TypeScript version, click "Allow". Otherwise, TypeScript linting will not work. VSCode should remember this setting on subsequent launches. If you missed the prompt, execute the "TypeScript: Select TypeScript Version..." command and select "Use Workspace Version".
 7. Run a full build by clicking the "psibase: Build" button in the status bar at the bottom of the window in VSCode
@@ -87,7 +87,7 @@ services:
       - /path/on/host/my-repo:/root/my-repo
 ```
 
-Rebuild the container after changing it. To add these repos to your VSCode workspace, copy `psibase.code-workspace` to `psibase.local.code-workspace`, which is also gitignored, and add them to `folders`. Cursor keeps a separate chat history for each workspace file, so choose one and keep using it.
+Rebuild the container after changing it. To add these repos, or this one (`"path": "."`), to your VSCode workspace, copy `psibase.code-workspace` to `psibase.local.code-workspace`, which is also gitignored, and add them to `folders`. Cursor keeps a separate chat history for each workspace file, so choose one and keep using it.
 
 This file can't add [dev container features](https://containers.dev/features), and there is no gitignored alternative. To use one, add it to `devcontainer.json` and leave that change uncommitted.
 
