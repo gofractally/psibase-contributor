@@ -8,8 +8,6 @@
     "js/ts.tsdk.path": "psibase/.yarn/sdks/typescript/lib",
     "js/ts.tsdk.promptToUseWorkspaceVersion": true,
     "rust-analyzer.server.path": "/opt/cargo/bin/rust-analyzer",
-    // The extension's default, "never", is invalid in the image's older rust-analyzer. Remove this when the image moves to Rust 1.102
-    "rust-analyzer.inlayHints.implicitDrops.enable": false,
     "rust-analyzer.linkedProjects": [
       "/workspaces/psibase-contributor/repos/psibase/rust/Cargo.toml",
       "/workspaces/psibase-contributor/repos/psibase/packages/user/Cargo.toml",

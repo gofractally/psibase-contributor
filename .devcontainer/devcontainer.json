@@ -24,7 +24,9 @@
                 "llvm-vs-code-extensions.vscode-clangd",
                 // rust
                 "tamasfe.even-better-toml",
-                "rust-lang.rust-analyzer",
+                // Pinned to match the rust-analyzer in the image, which comes with Rust 1.100.0. Newer releases
+                // send it a setting it rejects. Update this when the image's Rust version changes.
+                "rust-lang.rust-analyzer@0.3.3105",
                 "vadimcn.vscode-lldb",
                 // misc
                 "eamodio.gitlens",
