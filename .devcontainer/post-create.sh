@@ -6,6 +6,10 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+# Load the .envrc of the repos without asking. This file replaces the image's config.toml, which only allows /root.
+mkdir -p ~/.config/direnv
+printf '[whitelist]\nprefix = ["/root", "/workspaces"]\n' > ~/.config/direnv/direnv.toml
+
 bash .devcontainer/init-agent-config.sh
 
 # Clone into new volumes. This is how the repos are cloned on a Mac (see setup.sh)
