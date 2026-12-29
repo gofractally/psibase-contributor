@@ -1,3 +1,15 @@
+# 0.24
+
+- [Mount repos from the host, and support psinet](https://github.com/gofractally/psibase-contributor/pull/58)
+  - psibase is no longer stored in a docker volume. See "Upgrading from v0.23 or earlier" in the README before you upgrade
+  - Adds `psibase.code-workspace`, which opens psibase and psinet together
+  - Adds `docker-compose.local.yml` for personal mounts and settings
+  - Moves the repo-specific VSCode extensions to each repo's `.vscode/extensions.json`
+  - `PSIBASE_CA` is now a directory
+- [Remove psibase clone from contributor image](https://github.com/gofractally/image-builders/pull/98)
+  - adds brotli, lsof, rsync
+  - moves the compiler caches to `/caches`
+
 # 0.23
 
 - [Install cargo-hakari 0.9.39 in Ubuntu builder images](https://github.com/gofractally/image-builders/pull/97)
