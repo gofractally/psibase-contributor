@@ -22,20 +22,21 @@ The environment in the container set up for you by this tool has many helpful fe
 
 # How to use
 
-1. Clone this psibase-contributor repo to your development PC, and clone the repos you work on into its `repos/` directory:
+1. Clone this psibase-contributor repo to your development PC, and run its setup script, which clones psibase into `repos/`:
 
    ```bash
    git clone https://github.com/gofractally/psibase-contributor.git
    cd psibase-contributor
-   git clone -b bytemaster/head https://github.com/gofractally/psibase.git repos/psibase
-   git clone https://github.com/gofractally/psinet.git repos/psinet # optional, requires access
+   ./setup.sh
    ```
+
+   To work on psinet too, run `./setup.sh psibase psinet` instead. This requires access to the psinet repo. Without it, VSCode shows the `psinet` folder of the workspace as missing, which you can ignore.
 
 2. Open this repo in VSCode
 3. Execute the VSCode command to relaunch this repository inside a Docker container <br/> ![Reopen in Container](/img/build-command.png)
 4. Open the `psibase.code-workspace` file and click "Open Workspace". This opens psibase, psinet and this repo together. On later launches, you can open the workspace directly from VSCode's list of recent workspaces.
 5. Install the extensions that VSCode recommends for the workspace. Each repo lists its own in `.vscode/extensions.json`.
-6. After first launch, configure VSCode to use the workspace's TypeScript version by executing the "TypeScript: Select TypeScript Version..." command and selecting "Use Workspace Version". If the wrong TypeScript version is selected, TypeScript linting will not work. VSCode should remember this setting on subsequent launches.
+6. When VSCode asks whether to use the workspace's TypeScript version, click "Allow". Otherwise, TypeScript linting will not work. VSCode should remember this setting on subsequent launches. If you missed the prompt, execute the "TypeScript: Select TypeScript Version..." command and select "Use Workspace Version".
 7. Run a full build by clicking the "psibase: Build" button in the status bar at the bottom of the window in VSCode
 
 ## Note on HTTPS
@@ -88,7 +89,7 @@ services:
       - /path/on/host/my-repo:/root/my-repo
 ```
 
-Rebuild the container after changing it. To add these repos to your VSCode workspace, copy `psibase.code-workspace` to `psibase.local.code-workspace`, which is also gitignored, and add them to `folders`.
+Rebuild the container after changing it. To add these repos to your VSCode workspace, copy `psibase.code-workspace` to `psibase.local.code-workspace`, which is also gitignored, and add them to `folders`. Cursor keeps a separate chat history for each workspace file, so choose one and keep using it.
 
 ## Optional agent config repo
 
@@ -107,7 +108,7 @@ The container runs as root, so on Linux the files it creates in `repos/` are own
 
 ## Upgrading from v0.23 or earlier
 
-Earlier versions stored the psibase clone in a named docker volume. Upgrading does not delete that volume, but no longer mounts it. To keep its branches, stashes and uncommitted changes, copy it to `repos/psibase` instead of cloning psibase. From this directory on your development PC, with the container stopped:
+Earlier versions stored the psibase clone in a named docker volume. Upgrading does not delete that volume, but no longer mounts it. To keep its branches, stashes and uncommitted changes, copy it to `repos/psibase` instead of running `setup.sh`. From this directory on your development PC, with the container stopped:
 
 ```bash
 mkdir -p repos

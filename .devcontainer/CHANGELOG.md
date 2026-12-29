@@ -2,6 +2,7 @@
 
 - [Mount repos from the host, and support psinet](https://github.com/gofractally/psibase-contributor/pull/58)
   - psibase is no longer stored in a docker volume. See "Upgrading from v0.23 or earlier" in the README before you upgrade
+  - Adds `setup.sh`, which clones the repos into `repos/`. The container is not created without them
   - Adds `psibase.code-workspace`, which opens psibase and psinet together
   - Adds `docker-compose.local.yml` for personal mounts and settings
   - Moves the repo-specific VSCode extensions to each repo's `.vscode/extensions.json`

@@ -11,5 +11,5 @@ bash .devcontainer/init-agent-config.sh
 if [[ -f repos/psibase/.vscode/scripts/env-setup.sh ]]; then
     bash repos/psibase/.vscode/scripts/env-setup.sh
 else
-    echo "repos/psibase not found: clone it (see README.md), then run .devcontainer/post-create.sh again."
+    echo "repos/psibase not found, skipping its setup. If you clone it later, run .devcontainer/post-create.sh again."
 fi
