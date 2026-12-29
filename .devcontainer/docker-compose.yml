@@ -20,6 +20,13 @@ services:
       - type: bind
         source: ..
         target: /workspaces/psibase-contributor
+      # On a Mac, docker-compose.local.yml replaces these two with volumes (see setup.sh)
+      - type: bind
+        source: ../repos/psibase
+        target: /root/psibase
+      - type: bind
+        source: ../repos/psinet
+        target: /root/psinet
       - type: volume
         source: psibase-contributor-caches
         target: /caches

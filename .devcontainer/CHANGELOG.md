@@ -2,7 +2,7 @@
 
 - [Mount repos from the host, and support psinet](https://github.com/gofractally/psibase-contributor/pull/58)
   - psibase is no longer stored in a docker volume. See "Upgrading from v0.23 or earlier" in the README before you upgrade
-  - Adds `setup.sh`, which clones the repos into `repos/`. The container is not created without them
+  - Adds `setup.sh`, which clones psibase and psinet into `repos/`. They are mounted at `/root/psibase` and `/root/psinet`. The container is not created without them
   - On a Mac, keeps the repos in docker volumes, because bind mounts are slow there. The existing psibase volume is reused
   - Adds `psibase.code-workspace`, which opens psibase and psinet together
   - Adds `docker-compose.local.yml` for personal mounts and settings

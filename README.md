@@ -23,7 +23,7 @@ The environment in the container set up for you by this tool has many helpful fe
 
 # How to use
 
-1. Clone this psibase-contributor repo to your development PC, and run its setup script, which clones psibase into `repos/`:
+1. Clone this psibase-contributor repo to your development PC, and run its setup script, which clones psibase and psinet into `repos/`:
 
    ```bash
    git clone https://github.com/gofractally/psibase-contributor.git
@@ -31,7 +31,7 @@ The environment in the container set up for you by this tool has many helpful fe
    ./setup.sh
    ```
 
-   To work on psinet too, run `./setup.sh psibase psinet` instead. This requires access to the psinet repo. Without it, VSCode shows the `psinet` folder of the workspace as missing, which you can ignore.
+   psinet is a private repo, so your git needs access to it.
 
    On a Mac, `setup.sh` configures a docker volume for each repo instead, and the repos are cloned when the container is created. See [Mac](#mac).
 
@@ -101,11 +101,11 @@ If you want to reuse agent configurations from another repository:
 1. In `.devcontainer/docker-compose.local.yml`, set `AGENT_CONFIG_REPO_URL=https://github.com/owner/repo.git` in the `environment` of the `psibase` service. The specified repo should contain `.cursor/`, `.claude/`, etc. configuration directories with rules/skills and other agent configurations.
 2. Rebuild the devcontainer.
 3. When the container is created, the repository will be cloned into `/root/agent-config` if not already present.
-4. Then you can symlink your agent config into the root of the `psibase` clone (`repos/psibase`) or to wherever is needed for your workflow.
+4. Then you can symlink your agent config into the root of the `psibase` clone (`/root/psibase`) or to wherever is needed for your workflow.
 
 # Development data location
 
-Source code and build files are stored in `repos/` on your development PC, which is mounted in the container at `/workspaces/psibase-contributor/repos`. The compiler caches are stored in a named docker volume, mounted at `/caches`.
+Source code and build files are stored in `repos/` on your development PC, and mounted in the container at `/root/psibase` and `/root/psinet`. This repo is mounted at `/workspaces/psibase-contributor`. The compiler caches are stored in a named docker volume, mounted at `/caches`.
 
 VSCode's file explorer hides `repos/` when you open this directory on its own, because `psibase.code-workspace` shows each clone as its own folder. The setting is `files.exclude` in `.vscode/settings.json`.
 
@@ -113,9 +113,7 @@ The container runs as root, so on Linux the files it creates in `repos/` are own
 
 ## Mac
 
-On a Mac, builds are slow in directories that are mounted from the host. So `setup.sh` keeps each repo in a named docker volume, mounted at the same place in the container. As in earlier versions, you can't browse the repos from macOS. The volumes are configured in `.devcontainer/docker-compose.local.yml`.
-
-To add psinet later, run `./setup.sh psinet` and follow its instructions.
+On a Mac, builds are slow in directories that are mounted from the host. So `setup.sh` keeps each repo in a named docker volume instead, mounted at the same path in the container. As in earlier versions, you can't browse the repos from macOS. The volumes are configured in `.devcontainer/docker-compose.local.yml`.
 
 If you use git worktrees, create them in a volume too, not in a directory that is mounted from your Mac.
 
@@ -123,15 +121,11 @@ If you use git worktrees, create them in a volume too, not in a directory that i
 
 ### Mac
 
-Your existing volume is reused, including its branches, stashes and uncommitted changes. Rebuild the container, then delete the old build output, which only works at the previous location of the clone:
-
-```bash
-rm -rf /workspaces/psibase-contributor/repos/psibase/{build,.caches}
-```
+Your existing volume is reused, including its branches, stashes and uncommitted changes. Just rebuild the container, which also clones psinet. The compiler caches are now in `/caches`, so you can delete `/root/psibase/.caches` to free up space.
 
 ### Linux and Windows
 
-Earlier versions stored the psibase clone in a named docker volume. Upgrading does not delete that volume, but no longer mounts it. To keep its branches, stashes and uncommitted changes, copy it to `repos/psibase` instead of running `setup.sh`. From this directory on your development PC, with the container stopped:
+Earlier versions stored the psibase clone in a named docker volume. Upgrading does not delete that volume, but no longer mounts it. To keep its branches, stashes and uncommitted changes, copy it to `repos/psibase` before running `setup.sh`. From this directory on your development PC, with the container stopped:
 
 ```bash
 mkdir -p repos
@@ -140,6 +134,7 @@ docker run --rm \
   -v "$PWD/repos:/repos" \
   ghcr.io/gofractally/psibase-contributor:b67233f9a2037452b1d9e3bbebdd6c3c2530f837 \
   rsync -a --exclude=/build --exclude=/.caches --exclude=target /old/ /repos/psibase/
+./setup.sh   # clones psinet
 ```
 
 If the copy comes out empty, use `docker volume ls` to check the name of your volume. Delete the old volume once you have checked the copy.

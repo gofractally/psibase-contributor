@@ -1,7 +1,7 @@
 {
   "folders": [
-    { "name": "psibase", "path": "repos/psibase" },
-    { "name": "psinet", "path": "repos/psinet" }
+    { "name": "psibase", "path": "/root/psibase" },
+    { "name": "psinet", "path": "/root/psinet" }
   ],
   // VS Code ignores these settings in the .vscode/settings.json of a multi-root workspace's folders
   "settings": {
@@ -9,10 +9,10 @@
     "js/ts.tsdk.promptToUseWorkspaceVersion": true,
     "rust-analyzer.server.path": "/opt/cargo/bin/rust-analyzer",
     "rust-analyzer.linkedProjects": [
-      "/workspaces/psibase-contributor/repos/psibase/rust/Cargo.toml",
-      "/workspaces/psibase-contributor/repos/psibase/packages/user/Cargo.toml",
-      "/workspaces/psibase-contributor/repos/psibase/packages/system/Cargo.toml",
-      "/workspaces/psibase-contributor/repos/psibase/packages/Cargo.toml"
+      "/root/psibase/rust/Cargo.toml",
+      "/root/psibase/packages/user/Cargo.toml",
+      "/root/psibase/packages/system/Cargo.toml",
+      "/root/psibase/packages/Cargo.toml"
     ]
   }
 }

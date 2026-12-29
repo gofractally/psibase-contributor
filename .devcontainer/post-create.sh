@@ -6,27 +6,12 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-# Load the .envrc of the repos without asking. This file replaces the image's config.toml, which only allows /root.
-mkdir -p ~/.config/direnv
-printf '[whitelist]\nprefix = ["/root", "/workspaces"]\n' > ~/.config/direnv/direnv.toml
-
 bash .devcontainer/init-agent-config.sh
 
-# Clone into new volumes. This is how the repos are cloned on a Mac (see setup.sh)
-for dir in repos/*/; do
-    if mountpoint -q "$dir" && [[ -z "$(ls -A "$dir")" ]]; then
-        repo="$(basename "$dir")"
-        bash setup.sh "$repo" || echo "warning: could not clone $repo. Run .devcontainer/post-create.sh to try again." >&2
-    fi
-done
-
-# Clones from before v0.24 link to /root/psibase, where psibase used to be. env-setup.sh recreates the link if it is missing.
-if [[ -L repos/psibase/.clangd && ! -e repos/psibase/.clangd ]]; then
-    rm repos/psibase/.clangd
+# On a Mac, the repos are in docker volumes, which start out empty. Elsewhere, setup.sh has already cloned them.
+if ! bash .devcontainer/clone-repos.sh /root; then
+    echo "ERROR: Could not clone the repos. Check your access to GitHub, then run .devcontainer/post-create.sh again." >&2
+    exit 1
 fi
 
-if [[ -f repos/psibase/.vscode/scripts/env-setup.sh ]]; then
-    bash repos/psibase/.vscode/scripts/env-setup.sh
-else
-    echo "repos/psibase not found, skipping its setup. If you clone it later, run .devcontainer/post-create.sh again."
-fi
+bash /root/psibase/.vscode/scripts/env-setup.sh
