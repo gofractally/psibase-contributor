@@ -15,8 +15,4 @@ if ! bash .devcontainer/clone-repos.sh /root; then
 fi
 
 bash /root/psibase/.vscode/scripts/env-setup.sh
-
-if ! bash /root/psinet/.vscode/scripts/env-setup.sh; then
-    echo "ERROR: Could not set up psinet. Check your access to GitHub, reload the window, then run .devcontainer/post-create.sh again." >&2
-    exit 1
-fi
+bash /root/psinet/.vscode/scripts/env-setup.sh

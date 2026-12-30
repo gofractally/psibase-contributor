@@ -30,8 +30,6 @@ volumes:
     fi
 else
     bash .devcontainer/clone-repos.sh repos
-    # Some of psinet's submodules are private. Fetch them here, because git in the container may not have access to them
-    bash repos/psinet/.vscode/scripts/env-setup.sh
 fi
 
 echo "Setup complete. Open this directory in VSCode and reopen it in the container."
