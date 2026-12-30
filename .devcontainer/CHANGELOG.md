@@ -1,3 +1,23 @@
+# 0.24
+
+- [Mount repos from the host, and support psinet](https://github.com/gofractally/psibase-contributor/pull/58)
+  - psibase is no longer stored in a docker volume. See "Upgrading from v0.23 or earlier" in the README before you upgrade
+  - Adds `setup.sh`, which clones psibase and psinet into `repos/`. They are mounted at `/root/psibase` and `/root/psinet`. The container is not created without them
+  - On a Mac, keeps the repos in docker volumes, because bind mounts are slow there. The existing psibase volume is reused
+  - Adds `psibase.code-workspace`, which opens psibase and psinet together
+  - Runs psinet's `env-setup.sh` when the container is created, like psibase's
+  - VSCode only connects to a new container once its setup is finished
+  - Adds `docker-compose.local.yml` for personal mounts and settings
+  - Moves the repo-specific VSCode extensions to each repo's `.vscode/extensions.json`
+  - Pins the rust-analyzer extension to a version that matches the image
+  - `PSIBASE_CA` is now a directory
+  - Raises the size limits of ccache (from 5 GB) and sccache (from 10 GB) to 20 GB each
+- [Remove psibase clone from contributor image](https://github.com/gofractally/image-builders/pull/98)
+  - adds brotli, lsof, rsync
+  - moves the compiler caches to `/caches`
+- [Install Chrome in contributor image](https://github.com/gofractally/image-builders/pull/99)
+  - adds google-chrome-stable, and sets `CHROME` to a wrapper that lets it run as root
+
 # 0.23
 
 - [Install cargo-hakari 0.9.39 in Ubuntu builder images](https://github.com/gofractally/image-builders/pull/97)

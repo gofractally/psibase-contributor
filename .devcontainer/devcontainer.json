@@ -1,37 +1,37 @@
 {
     "name": "${localWorkspaceFolderBasename}",
     "dockerComposeFile": [
-        "docker-compose.yml"
+        "docker-compose.yml",
+        // Personal overrides; created by initialize.sh, gitignored
+        "docker-compose.local.yml"
     ],
     "service": "psibase",
-    "workspaceFolder": "/root/psibase",
-    "initializeCommand": "bash .devcontainer/custom-env.sh",
-    "postCreateCommand": "bash /root/init-agent-config.sh && bash /root/psibase/.vscode/scripts/env-setup.sh",
+    "workspaceFolder": "/workspaces/psibase-contributor",
+    "initializeCommand": "bash .devcontainer/initialize.sh",
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    // Don't connect the window until setup is done. Otherwise, opening the workspace interrupts it
+    "waitFor": "postCreateCommand",
+    // psinet nodes, which only listen on the container's loopback interface
+    "forwardPorts": [
+        8793,
+        8921
+    ],
     "customizations": {
         "vscode": {
+            // Only what is needed in every repo. Each repo recommends its own in .vscode/extensions.json
             "extensions": [
-                // build
+                // task buttons in the status bar
                 "actboy168.tasks",
-                "rioj7.command-variable",
-                // web
-                "arcanis.vscode-zipfs",
-                "bradlc.vscode-tailwindcss",
-                "dbaeumer.vscode-eslint",
-                "esbenp.prettier-vscode",
                 // cpp
                 "llvm-vs-code-extensions.vscode-clangd",
-                "tdennis4496.cmantic",
                 // rust
-                "fill-labs.dependi",
                 "tamasfe.even-better-toml",
-                "rust-lang.rust-analyzer",
+                // Pinned to match the rust-analyzer in the image, which comes with Rust 1.100.0. Newer releases
+                // send it a setting it rejects. Update this when the image's Rust version changes.
+                "rust-lang.rust-analyzer@0.3.3105",
                 "vadimcn.vscode-lldb",
-                // wasm
-                "bytecodealliance.wit-idl",
                 // misc
-                "bierner.markdown-mermaid",
                 "eamodio.gitlens",
-                "github.vscode-github-actions",
                 "ms-python.python"
             ]
         }

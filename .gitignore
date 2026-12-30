@@ -1,0 +1,4 @@
+# Clones of the repos you work on
+/repos/
+# Personal workspace files
+*.local.code-workspace

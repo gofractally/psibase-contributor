@@ -1,0 +1,9 @@
+{
+  // The clones in repos/ are workspace folders of their own (psibase.code-workspace)
+  "files.exclude": {
+    "repos": true
+  },
+  "files.watcherExclude": {
+    "repos/**": true
+  }
+}

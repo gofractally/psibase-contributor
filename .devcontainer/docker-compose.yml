@@ -1,6 +1,6 @@
 services:
   psibase:
-    image: ghcr.io/gofractally/psibase-contributor:472d73512678e3671627be579d2e9d1d58e4566b
+    image: ghcr.io/gofractally/psibase-contributor:2a9a7397b3617728032553fe35867218932c74de
     init: true
     ports:
       - "8070-8090:8070-8090"
@@ -11,19 +11,28 @@ services:
     environment:
       - AGENT_CONFIG_REPO_URL=
       # Manually update this whenever changes are made
-      - PSIBASE_CONTRIBUTOR_VERSION=0.23
-      - PSIBASE_CA=/root/certs/rootCA.pem
+      - PSIBASE_CONTRIBUTOR_VERSION=0.24
+      - PSIBASE_CA=/root/certs
+      # The defaults, 5 GB and 10 GB, are too small to keep the builds of several branches
+      - CCACHE_MAXSIZE=20G
+      - SCCACHE_CACHE_SIZE=20G
     volumes:
-      - type: volume
-        source: psibase-contributor
+      - type: bind
+        source: ..
+        target: /workspaces/psibase-contributor
+      # On a Mac, docker-compose.local.yml replaces these two with volumes (see setup.sh)
+      - type: bind
+        source: ../repos/psibase
         target: /root/psibase
+      - type: bind
+        source: ../repos/psinet
+        target: /root/psinet
+      - type: volume
+        source: psibase-contributor-caches
+        target: /caches
       - type: bind
         source: ../local-certs
         target: /root/certs
-      - type: bind
-        source: ./init-agent-config.sh
-        target: /root/init-agent-config.sh
-        read_only: true
       - type: volume
         source: psibase-contributor-cursor
         target: /root/.cursor
@@ -31,12 +40,12 @@ services:
   mkcert:
     image: vishnunair/docker-mkcert:latest
     container_name: mkcert
-    command: [ "/bin/sh", "-c", "mkcert -install && mkcert psibase.localhost '*.psibase.localhost' && cp /root/.local/share/mkcert/rootCA.pem /root/.local/share/mkcert/rootCA.pem.crt && tail -f -n0 /etc/hosts" ]
+    command: [ "/bin/sh", "-c", "mkcert -install && mkcert psibase.localhost '*.psibase.localhost' && cp /root/.local/share/mkcert/rootCA.pem /root/.local/share/mkcert/rootCA.pem.crt && cp -f /root/.local/share/mkcert/rootCA.pem /root/.local/share/mkcert/ca.pem && cp -f /root/.local/share/mkcert/rootCA-key.pem /root/.local/share/mkcert/ca.key && tail -f -n0 /etc/hosts" ]
     volumes:
       - type: bind
         source: ../local-certs
         target: /root/.local/share/mkcert
 
 volumes:
-  psibase-contributor:
+  psibase-contributor-caches:
   psibase-contributor-cursor:
